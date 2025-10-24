@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Конструктор комиксов - ЦЕНТР КИНО</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <img src="https://kinocentr2222.github.io/Foto_parom/цк_favicon-01.svg" width="40" height="40" alt="Логотип" class="logo">
+                <span class="company-name">ЦЕНТР КИНО</span>
+            </div>
+            <h1 class="main-title">СОЗДАЙ СВОЙ СОБСТВЕННЫЙ КОМИКС</h1>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Инструкция -->
+            <div class="instructions">
+                <h2>Как создать свой комикс:</h2>
+                <ol>
+                    <li>Добавьте облачко в картинку (поле для вашего текста)</li>
+                    <li>Введите текст в поля рядом с картинками</li>
+                    <li>Переместите облачко на картинке как вам нравится, измените его размер или нажмите 2 раза на облачко чтобы поменять направление хвостика.</li>
+                    <li>Нажмите галочку ✓ чтобы текст перенесся в облачко</li>
+                    <li>Удалите не нужные облачка кнопкой минус (возле галочки)</li>
+                    <li>После того как вы заполнили все сцены своим текстом - нажмите на кнопку "СКАЧАТЬ КОМИКС" или "РАСПЕЧАТАТЬ КОМИКС"</li>
+                    <li><strong>На мобильных устройствах:</strong> PDF файл может скачаться в папку "Загрузки" или "Файлы" - проверьте эти папки после нажатия кнопки</li>
+                </ol>
+            </div>
+
+            <!-- Конструктор комикса -->
+            <div class="comic-constructor">
+                <!-- Картинка 1 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%201.jpg" alt="Сцена 1" class="comic-image">
+                        <!-- Контейнер для облачков -->
+                        <div class="bubbles-container" id="bubbles-container-1">
+                            <!-- Первое облачко -->
+                            <div class="speech-bubble draggable-bubble" id="bubble-1-1" data-bubble="bubble-1-1">
+                                <div class="bubble-content">
+                                    <span class="bubble-text" id="text-bubble-1-1">Введите текст здесь</span>
+                                </div>
+                                <div class="bubble-tail tail-left">
+                                    <div class="tail-circle circle-1"></div>
+                                    <div class="tail-circle circle-2"></div>
+                                    <div class="tail-circle circle-3"></div>
+                                </div>
+                                <div class="resize-handles">
+                                    <div class="resize-handle nw"></div>
+                                    <div class="resize-handle ne"></div>
+                                    <div class="resize-handle sw"></div>
+                                    <div class="resize-handle se"></div>
+                                    <div class="resize-handle n"></div>
+                                    <div class="resize-handle s"></div>
+                                    <div class="resize-handle w"></div>
+                                    <div class="resize-handle e"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-1">
+                        <div class="input-group">
+                            <label for="input-bubble-1-1">Текст для облачка 1:</label>
+                            <div class="input-container">
+                                <input type="text" id="input-bubble-1-1" placeholder="Введите ваш текст...">
+                                <button class="apply-btn" onclick="applyText('bubble-1-1')">✓</button>
+                                <button class="remove-btn" onclick="removeBubble('1', 'bubble-1-1')" title="Удалить это облачко">-</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Картинка 2 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%202.jpg" alt="Сцена 2" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-2">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-2">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 3 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%203.jpg" alt="Сцена 3" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-3">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-3">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 4 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%204.jpg" alt="Сцена 4" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-4">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-4">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 5 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%205.jpg" alt="Сцена 5" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-5">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-5">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 6 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%206.jpg" alt="Сцена 6" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-6">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-6">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 7 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%207.jpg" alt="Сцена 7" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-7">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-7">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 8 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%208.jpg" alt="Сцена 8" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-8">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-8">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 9 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%209.jpg" alt="Сцена 9" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-9">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-9">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 10 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%2010.jpg" alt="Сцена 10" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-10">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-10">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 11 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%2011.jpg" alt="Сцена 11" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-11">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-11">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 12 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/-/MyCollages.jpg" alt="Сцена 12" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-12">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-12">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 13 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%2013.jpg" alt="Сцена 13" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-13">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-13">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 14 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%2014.jpg" alt="Сцена 14" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-14">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-14">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 15 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%2015.jpg" alt="Сцена 15" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-15">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-15">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 16 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%2016.jpg" alt="Сцена 16" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-16">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-16">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 17 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%2017.jpg" alt="Сцена 17" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-17">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-17">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+
+                <!-- Картинка 18 -->
+                <div class="comic-panel">
+                    <div class="comic-image-container">
+                        <img src="https://kinocentr2222.github.io/test-komiks/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%2018.jpg" alt="Сцена 18" class="comic-image">
+                        <div class="bubbles-container" id="bubbles-container-18">
+                            <!-- Облачки будут добавляться динамически -->
+                        </div>
+                    </div>
+                    <div class="text-input-section" id="text-inputs-18">
+                        <!-- Поля ввода будут добавляться динамически -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопки управления -->
+            <div class="controls">
+                <button class="btn btn-primary" onclick="generatePDF()">СКАЧАТЬ КОМИКС</button>
+                <button class="btn btn-secondary" onclick="printComic()">РАСПЕЧАТАТЬ КОМИКС</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 ООО "ЦЕНТР КИНО". Все права защищены. Creative by Vladimir Firman</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
